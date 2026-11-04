@@ -1,0 +1,57 @@
+# FortiClient の VPN をメニューバー (FortiTray) 経由で操作する
+# usage: forti-vpn [status|connect|disconnect|toggle]
+# 要: ターミナルに「アクセシビリティ」権限
+
+local service=VPN
+
+_forti_vpn_status() {
+  scutil --nc status "$service" 2>/dev/null | head -1
+}
+
+# FortiTray のメニューを開き、名前が $1 で始まる項目をクリックする
+_forti_vpn_click() {
+  osascript - "$1" <<'EOF'
+on run argv
+  set prefix to item 1 of argv
+  tell application "System Events" to tell process "FortiTray"
+    set mbi to menu bar item 1 of menu bar 1
+    click mbi
+    delay 0.3
+    repeat with mi in menu items of menu 1 of mbi
+      set n to name of mi
+      if n is not missing value and n starts with prefix then
+        click mi
+        return n
+      end if
+    end repeat
+    key code 53
+    error "menu item not found: " & prefix
+  end tell
+end run
+EOF
+}
+
+case "${1:-status}" in
+  status)
+    _forti_vpn_status
+    ;;
+  connect)
+    [[ "$(_forti_vpn_status)" == Connected ]] && { echo "already connected"; return 0 }
+    _forti_vpn_click "Connect"
+    ;;
+  disconnect)
+    [[ "$(_forti_vpn_status)" == Disconnected ]] && { echo "already disconnected"; return 0 }
+    _forti_vpn_click "Disconnect"
+    ;;
+  toggle)
+    if [[ "$(_forti_vpn_status)" == Connected ]]; then
+      forti-vpn disconnect
+    else
+      forti-vpn connect
+    fi
+    ;;
+  *)
+    echo "usage: forti-vpn [status|connect|disconnect|toggle]" >&2
+    return 1
+    ;;
+esac
