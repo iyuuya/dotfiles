@@ -25,6 +25,12 @@ worktrees=$(git worktree list) &&
   cd $(echo "$worktree" | awk '{print $1}')
 }
 
+function gw-rm() {
+worktrees=$(git worktree list) &&
+  worktree=$(echo $worktrees | fzf +m) &&
+  git worktree remove $(echo "$worktree" | awk '{print $1}')
+}
+
 function gco() {
   b=$(git branch | rg -v '[+*]' | tr -d '[:blank:]' | fzf +m --preview='echo "## Log ==========" && git log HEAD...{} -n 3 --date-order --reverse && echo "\n## Diff ==========" && git diff HEAD...{}') &&
     git checkout $b
@@ -193,11 +199,8 @@ if command -v envet > /dev/null 2>&1; then
   eval "$(envet completion zsh)"
 fi
 
-if command -v fnox > /dev/null 2>&1; then
-  eval "$(fnox activate zsh)"
-fi
-
 autoload -Uz fzf-gh-run-failures
+[[ "$OSTYPE" == darwin* ]] && autoload -Uz forti-vpn
 
 if test -e $HOME/.config/zsh/.zshrc.local; then
   source "$HOME/.config/zsh/.zshrc.local"
@@ -210,3 +213,18 @@ export FZF_DEFAULT_OPTS=" \
 --color=marker:#B4BEFE,fg+:#CDD6F4,prompt:#CBA6F7,hl+:#F38BA8 \
 --color=selected-bg:#45475A \
 --color=border:#6C7086,label:#CDD6F4"
+
+if command -v herdr > /dev/null 2>&1; then
+  eval "$(herdr completion zsh)"
+  alias hls='herdr session list'
+  alias hat=fzf-herdr-attach
+
+  function fzf-herdr-attach() {
+    list=$(herdr session list)
+    selected=$(echo $list | fzf --header-lines=1 --layout=reverse | awk '{ print $1 }') && herdr session attach $selected
+  }
+fi
+
+if command -v tkmd > /dev/null 2>&1; then
+  eval "$(tkmd completions zsh)"
+fi
