@@ -26,13 +26,16 @@ usage = "latest"
 "npm:mcp-hub" = "latest"
 "go:github.com/iyuuya/envet" = "latest"
 "pipx:hapless" = "latest"
-fnox = "latest"
 age = "latest"
 bun = "latest"
 bob = "latest"
 ruby = "4"
 ripgrep = "latest"
 "npm:@google/gemini-cli" = "latest"
+lua = "5.1"
+grok = { version = "latest", bin = "grok", platforms = { windows-arm64 = { bin = "grok.exe", url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-{{ version }}-windows-aarch64.exe" }, windows-x64 = { bin = "grok.exe", url = "https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-{{ version }}-windows-x86_64.exe" } }, url = 'https://storage.googleapis.com/grok-build-public-artifacts/cli/grok-{{ version }}-{{ os() }}-{{ arch(x64="x86_64", arm64="aarch64") }}', version_list_url = "https://x.ai/cli/stable" }
+pnpm = "latest"
+"npm:ntn" = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["ruby", "node"]
@@ -40,3 +43,6 @@ experimental = true
 
 [settings.ruby]
 compile = true
+
+[settings.github]
+credential_command = "gh auth token"
