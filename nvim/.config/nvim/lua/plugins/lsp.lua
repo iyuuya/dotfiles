@@ -4,6 +4,8 @@
 return {
 	{
 		"mason-org/mason.nvim",
+		cmd = "Mason",
+		event = { "BufReadPre", "BufNewFile" },
 		opts = {},
 		keys = {
 			{ "<leader>l", group = "LSP" },
@@ -23,14 +25,15 @@ return {
 	},
 	{
 		"mason-org/mason-lspconfig.nvim",
+		event = { "BufReadPre", "BufNewFile" },
 		opts = {},
 		dependencies = {
 			{ "mason-org/mason.nvim", opts = {} },
 			"neovim/nvim-lspconfig",
 		},
 	},
-	{ "antosha417/nvim-lsp-file-operations", opts = {} },
-	{ "ray-x/lsp_signature.nvim", opts = {} },
-	{ "rachartier/tiny-inline-diagnostic.nvim", opts = {} },
-	{ "folke/trouble.nvim", opts = {} },
+	{ "antosha417/nvim-lsp-file-operations", event = "VeryLazy", opts = {} },
+	{ "ray-x/lsp_signature.nvim", event = "LspAttach", opts = {} },
+	{ "rachartier/tiny-inline-diagnostic.nvim", event = "VeryLazy", opts = {} },
+	{ "folke/trouble.nvim", cmd = "Trouble", opts = {} },
 }

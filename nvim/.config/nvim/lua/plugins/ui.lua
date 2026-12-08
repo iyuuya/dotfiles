@@ -1,12 +1,13 @@
 return {
-	{ "nvim-tree/nvim-web-devicons" },
-	{ "MunifTanjim/nui.nvim" },
-	{ "rcarriga/nvim-notify", opts = {} },
-	{ "j-hui/fidget.nvim", opts = {} },
-	{ "s1n7ax/nvim-window-picker", opts = {} },
+	{ "nvim-tree/nvim-web-devicons", lazy = true },
+	{ "MunifTanjim/nui.nvim", lazy = true },
+	{ "rcarriga/nvim-notify", event = "VeryLazy", opts = {} },
+	{ "j-hui/fidget.nvim", event = "LspAttach", opts = {} },
+	{ "s1n7ax/nvim-window-picker", event = "VeryLazy", opts = {} },
 
 	{ -- Statusline
 		"nvim-lualine/lualine.nvim",
+		event = "VeryLazy",
 		opts = {
 			options = {
 				-- theme = "catppuccin",
@@ -40,6 +41,7 @@ return {
 
 	{ -- Highlight code chunks and indents
 		"shellRaining/hlchunk.nvim",
+		event = { "BufReadPre", "BufNewFile" },
 		opts = {
 			chunk = { enable = true },
 			indent = { enable = true },
@@ -50,8 +52,17 @@ return {
 
 	{
 		"3rd/image.nvim",
+		ft = { "markdown", "norg", "typst", "html", "css" },
+		event = {
+			"BufReadPre *.png",
+			"BufReadPre *.jpg",
+			"BufReadPre *.jpeg",
+			"BufReadPre *.gif",
+			"BufReadPre *.webp",
+			"BufReadPre *.avif",
+		},
 		opts = {
-			backend = "sixel",
+			backend = "kitty",
 		},
 	},
 }

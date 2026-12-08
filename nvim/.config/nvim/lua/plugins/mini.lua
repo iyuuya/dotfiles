@@ -13,15 +13,15 @@ return {
 				MiniMisc.setup_restore_cursor()
 			end)
 
-			now(function()
+			later(function()
 				require("mini.surround").setup()
 			end)
 
-			now(function()
+			later(function()
 				require("mini.pairs").setup()
 			end)
 
-			now(function()
+			later(function()
 				require("mini.comment").setup()
 			end)
 

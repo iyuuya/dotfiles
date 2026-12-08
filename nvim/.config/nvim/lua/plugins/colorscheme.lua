@@ -2,11 +2,11 @@
 --- colorscheme
 --------------------------------------------------------------------------------
 return {
-	{
-		"f-person/auto-dark-mode.nvim",
-		opts = {
-		},
-	},
+	-- {
+	-- 	"f-person/auto-dark-mode.nvim",
+	-- 	opts = {
+	-- 	},
+	-- },
 	{
 		"brenoprata10/nvim-highlight-colors",
 		lazy = true,
@@ -20,19 +20,38 @@ return {
 		config = function()
 			require("catppuccin").setup({
 				transparent_background = true,
-				auto_integrations = true,
+				auto_integrations = false,
+				integrations = {
+					aerial = true,
+					dadbod_ui = true,
+					fidget = true,
+					gitsigns = true,
+					lsp_trouble = true,
+					mason = true,
+					mini = true,
+					neotree = true,
+					notify = true,
+					nvimtree = true,
+					octo = true,
+					render_markdown = true,
+					snacks = true,
+					telescope = true,
+					treesitter_context = true,
+					which_key = true,
+					window_picker = true,
+				},
 			})
 			vim.cmd.colorscheme "catppuccin"
 		end,
 	},
 	{
 		"rebelot/kanagawa.nvim",
-		-- lazy = false,
+		lazy = true,
 		-- priority = 1000,
 	},
 	{
 		"ellisonleao/gruvbox.nvim",
-		-- lazy = false,
+		lazy = true,
 		-- priority = 1000,
 		-- opts = {
 		-- 	terminal_colors = true, -- add neovim terminal colors
@@ -60,8 +79,8 @@ return {
 	},
 	{
 		"neanias/everforest-nvim",
+		lazy = true,
 		version = false,
-		-- lazy = false,
 		-- priority = 1000,
 		-- config = function()
 		-- 	local ef = require("everforest")

@@ -2,10 +2,11 @@ return {
 	--------------------------------------------------------------------------------
 	--- core
 	--------------------------------------------------------------------------------
-	{ "nvim-lua/plenary.nvim" },
-	{ "folke/snacks.nvim", opts = {} },
+	{ "nvim-lua/plenary.nvim", lazy = true },
+	{ "folke/snacks.nvim", event = "VeryLazy", opts = {} },
 	{
 		"folke/noice.nvim",
+		event = "VeryLazy",
 		opts = {
 			lsp = {
 				-- override markdown rendering so that **cmp** and other plugins use **Treesitter**
@@ -37,6 +38,7 @@ return {
 	--------------------------------------------------------------------------------
 	{
 		"tpope/vim-rails",
+		event = "VeryLazy",
 	},
 	{
 		"folke/lazydev.nvim",
@@ -57,6 +59,8 @@ return {
 	},
 	{
 		"Mythos-404/xmake.nvim",
+		cmd = "Xmake",
+		event = { "BufReadPre xmake.lua", "BufNewFile xmake.lua" },
 		opts = {},
 	},
 	{
@@ -75,33 +79,25 @@ return {
 			workspaces = {
 				{
 					name = "vault",
-					path = "~/.local/src/forgejo.pi/iyuuya/vault",
+					path = "~/.local/src/forgejo.iyws.local/iyuuya/vault",
 				},
 			},
-		},
-	},
-	{
-		"epwalsh/pomo.nvim",
-		opts = {
-			sessions = {
-				pomodoro = {
-					{ name = "Work", duration = "25m" },
-					{ name = "Short Break", duration = "5m" },
-					{ name = "Work", duration = "25m" },
-					{ name = "Short Break", duration = "5m" },
-					{ name = "Work", duration = "25m" },
-					{ name = "Long Break", duration = "15m" },
-				},
-			},
+			ui = { enable = false },
 		},
 	},
 	{
 		"MeanderingProgrammer/render-markdown.nvim",
-		dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-mini/mini.nvim", "epwalsh/obsidian.nvim" },
-		opts = {},
+		ft = { "markdown", "codecompanion" },
+		cmd = "RenderMarkdown",
+		dependencies = { "nvim-tree/nvim-web-devicons", "nvim-mini/mini.nvim", "epwalsh/obsidian.nvim" },
+		-- "nvim-treesitter/nvim-treesitter", 
+		opts = {
+			completions = { lsp = { enabled = true } },
+		},
 	},
 	{
 		"kchmck/vim-coffee-script",
+		ft = { "coffee", "eco", "cake", "cjsx", "litcoffee" },
 	},
 	{
 		"folke/zen-mode.nvim",

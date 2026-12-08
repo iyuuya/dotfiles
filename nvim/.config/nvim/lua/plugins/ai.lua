@@ -3,6 +3,9 @@ return {
 		"zbirenbaum/copilot.lua",
 		cmd = "Copilot",
 		event = "InsertEnter",
+		dependencies = {
+			"copilotlsp-nvim/copilot-lsp",
+		},
 		config = function()
 			require("copilot").setup({
 				-- suggestion = {enabled = false},
@@ -12,17 +15,19 @@ return {
 		end,
 	},
 	{
-		"zbirenbaum/copilot.lua",
-		dependencies = {
-			"copilotlsp-nvim/copilot-lsp"
-		},
-		-- after = { "copilot.lua" },
-		config = function()
-			require("copilot").setup({})
-		end,
-	},
-	{
 		"CopilotC-Nvim/CopilotChat.nvim",
+		cmd = {
+			"CopilotChat",
+			"CopilotChatOpen",
+			"CopilotChatToggle",
+			"CopilotChatExplain",
+			"CopilotChatReview",
+			"CopilotChatFix",
+			"CopilotChatOptimize",
+			"CopilotChatDocs",
+			"CopilotChatTests",
+			"CopilotChatCommit",
+		},
 		dependencies = {
 			{ "zbirenbaum/copilot.lua" }, -- or github/copilot.vim
 			{ "nvim-lua/plenary.nvim" }, -- for curl, log wrapper
@@ -107,83 +112,83 @@ return {
 			--   ["co"] = { "", "コミットメッセージ作成(実装差分)" },
 		},
 	},
-	{
-		"yetone/avante.nvim",
-		event = "VeryLazy",
-		version = false,
-		build = "make",
-		dependencies = {
-			"nvim-treesitter/nvim-treesitter",
-			"stevearc/dressing.nvim",
-			"nvim-lua/plenary.nvim",
-			"MunifTanjim/nui.nvim",
-			--- The below dependencies are optional,
-			"nvim-telescope/telescope.nvim", -- for file_selector provider telescope
-			"hrsh7th/nvim-cmp", -- autocompletion for avante commands and mentions
-			"nvim-tree/nvim-web-devicons", -- or echasnovski/mini.icons
-			"zbirenbaum/copilot.lua", -- for providers='copilot'
-			"ravitemer/mcphub.nvim",
-		},
-		keys = {
-			{
-				"<leader>a+",
-				function()
-					local tree_ext = require("avante.extensions.nvim_tree")
-					tree_ext.add_file()
-				end,
-				desc = "Select file in NvimTree",
-				ft = "NvimTree",
-			},
-			{
-				"<leader>a-",
-				function()
-					local tree_ext = require("avante.extensions.nvim_tree")
-					tree_ext.remove_file()
-				end,
-				desc = "Deselect file in NvimTree",
-				ft = "NvimTree",
-			},
-		},
-		config = function()
-			require("avante").setup({
-				provider = "copilot",
-				auto_suggestions_provider = "copilot",
-				-- 動作設定
-				behaviour = {
-					auto_suggestions = false,
-					auto_set_highlight_group = true,
-					auto_set_keymaps = true,
-					auto_apply_diff_after_generation = false,
-					support_paste_from_clipboard = false,
-					minimize_diff = true,
-				},
-				selector = {
-					exclude_auto_select = { "NvimTree" },
-				},
-				-- ウィンドウ設定
-				windows = {
-					position = "right", -- サイドバーの位置
-					wrap = true, -- テキストの折り返し
-					width = 30, -- サイドバーの幅
-				},
-				system_prompt = function()
-					local hub = require("mcphub").get_hub_instance()
-					return hub:get_active_servers_prompt()
-				end,
-				custom_tools = function()
-					return {
-						require("mcphub.extensions.avante").mcp_tool(),
-					}
-				end,
-			})
-		end,
-	},
+	-- {
+	-- 	"yetone/avante.nvim",
+	-- 	event = "VeryLazy",
+	-- 	version = false,
+	-- 	build = "make",
+	-- 	dependencies = {
+	-- 		-- "nvim-treesitter/nvim-treesitter",
+	-- 		"stevearc/dressing.nvim",
+	-- 		"nvim-lua/plenary.nvim",
+	-- 		"MunifTanjim/nui.nvim",
+	-- 		--- The below dependencies are optional,
+	-- 		"nvim-telescope/telescope.nvim", -- for file_selector provider telescope
+	-- 		"hrsh7th/nvim-cmp", -- autocompletion for avante commands and mentions
+	-- 		"nvim-tree/nvim-web-devicons", -- or echasnovski/mini.icons
+	-- 		-- "zbirenbaum/copilot.lua", -- for providers='copilot'
+	-- 		"ravitemer/mcphub.nvim",
+	-- 	},
+	-- 	keys = {
+	-- 		{
+	-- 			"<leader>a+",
+	-- 			function()
+	-- 				local tree_ext = require("avante.extensions.nvim_tree")
+	-- 				tree_ext.add_file()
+	-- 			end,
+	-- 			desc = "Select file in NvimTree",
+	-- 			ft = "NvimTree",
+	-- 		},
+	-- 		{
+	-- 			"<leader>a-",
+	-- 			function()
+	-- 				local tree_ext = require("avante.extensions.nvim_tree")
+	-- 				tree_ext.remove_file()
+	-- 			end,
+	-- 			desc = "Deselect file in NvimTree",
+	-- 			ft = "NvimTree",
+	-- 		},
+	-- 	},
+	-- 	config = function()
+	-- 		require("avante").setup({
+	-- 			-- provider = "copilot",
+	-- 			-- auto_suggestions_provider = "copilot",
+	-- 			-- 動作設定
+	-- 			behaviour = {
+	-- 				auto_suggestions = false,
+	-- 				auto_set_highlight_group = true,
+	-- 				auto_set_keymaps = true,
+	-- 				auto_apply_diff_after_generation = false,
+	-- 				support_paste_from_clipboard = false,
+	-- 				minimize_diff = true,
+	-- 			},
+	-- 			selector = {
+	-- 				exclude_auto_select = { "NvimTree" },
+	-- 			},
+	-- 			-- ウィンドウ設定
+	-- 			windows = {
+	-- 				position = "right", -- サイドバーの位置
+	-- 				wrap = true, -- テキストの折り返し
+	-- 				width = 30, -- サイドバーの幅
+	-- 			},
+	-- 			system_prompt = function()
+	-- 				local hub = require("mcphub").get_hub_instance()
+	-- 				return hub:get_active_servers_prompt()
+	-- 			end,
+	-- 			custom_tools = function()
+	-- 				return {
+	-- 					require("mcphub.extensions.avante").mcp_tool(),
+	-- 				}
+	-- 			end,
+	-- 		})
+	-- 	end,
+	-- },
 	{
 		"ravitemer/mcphub.nvim",
+		cmd = "MCPHub", -- lazily start the hub when `MCPHub` is called
 		dependencies = {
 			"nvim-lua/plenary.nvim", -- Required for Job and HTTP requests
 		},
-		-- cmd = "MCPHub", -- lazily start the hub when `MCPHub` is called
 		build = "npm install -g mcp-hub@latest", -- Installs required mcp-hub npm module
 		config = function()
 			require("mcphub").setup({
@@ -209,6 +214,16 @@ return {
 	},
 	{
 		"olimorris/codecompanion.nvim",
+		cmd = {
+			"CodeCompanion",
+			"CodeCompanionChat",
+			"CodeCompanionActions",
+			"CodeCompanionCmd",
+		},
+		dependencies = {
+			"nvim-lua/plenary.nvim",
+			"ravitemer/mcphub.nvim",
+		},
 		-- tag = "v17.33.0",
 		-- pin = true,
 		config = function()
