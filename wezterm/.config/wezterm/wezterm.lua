@@ -22,10 +22,16 @@ config.automatically_reload_config = true
 -- config.color_scheme = "Gruvbox dark, hard (base16)"
 -- config.color_scheme = "Tomorrow Night Bright"
 
-require("plugins.catppuccin").apply_to_config(config, {
-	sync = true,
-	sync_flavors = { light = "latte", dark = "mocha" },
-})
+config.color_scheme = "catppuccin-mocha"
+config.text_min_contrast_ratio = 2
+config.colors = {
+	-- IME 変換中（SKK など）の背景色を暗めにして文字とのコントラストを上げる
+	--	compose_cursor = "#585b70",
+}
+-- require("plugins.catppuccin").apply_to_config(config, {
+-- 	sync = true,
+-- 	sync_flavors = { light = "latte", dark = "mocha" },
+-- })
 
 merge(config, require("fonts"))
 merge(config, require("windows"))
