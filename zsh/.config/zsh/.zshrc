@@ -1,4 +1,4 @@
-export GPG_TTY=$(tty)
+export GPG_TTY=$TTY
 
 if command -v bw >/dev/null 2>&1; then
   function envwarden_setup() {
@@ -100,8 +100,46 @@ else
 fi
 }
 
+function zsh-cache-refresh() {
+  rm -rf "$_ZSH_CACHE_DIR" "${ZDOTDIR}/.zcompdump" "${ZDOTDIR}"/.zcompdump.*(N)
+  echo "Cleared zsh cache: $_ZSH_CACHE_DIR and ${ZDOTDIR}/.zcompdump"
+  if [[ "${1:-}" != "--no-exec" ]]; then
+    echo "Reloading zsh..."
+    exec "${SHELL:-zsh}" -l
+  fi
+}
+
+fpath=(
+  ${ZDOTDIR}/functions
+  "${fpath[@]}"
+)
+
+autoload -Uz lightmode
+
+if command -v mise > /dev/null 2>&1; then
+  if [ ! -f "$ZDOTDIR/functions/_mise" ]; then
+    mise completion zsh > "$ZDOTDIR/functions/_mise"
+  fi
+elif command -v asdf > /dev/null 2>&1; then
+  fpath=(${ASDF_DIR}/completions $fpath)
+fi
+
+() {
+  local zcompdump="${ZDOTDIR}/.zcompdump"
+  autoload -Uz compinit
+  if _zsh_cache_is_today "$zcompdump"; then
+    compinit -C -d "$zcompdump"
+  else
+    compinit -d "$zcompdump"
+  fi
+}
+
+if command -v mise > /dev/null 2>&1; then
+  eval "$(mise activate zsh)"
+fi
+
 if command -V direnv > /dev/null 2>&1; then
-  eval "$(direnv hook zsh)"
+  _zsh_cached_source "direnv" direnv direnv hook zsh
 fi
 
 if command -v eza >/dev/null 2>&1; then
@@ -137,7 +175,7 @@ alias -g H='| head'
 alias -g T='| tail'
 
 if command -v zoxide > /dev/null 2>&1; then
-  eval "$(zoxide init zsh)"
+  _zsh_cached_source "zoxide" zoxide zoxide init zsh
   alias zo='zoxide'
   zo-cd() {
     t=$(zoxide query -i) && cd "$t"
@@ -145,29 +183,7 @@ if command -v zoxide > /dev/null 2>&1; then
 fi
 
 if command -v atuin > /dev/null 2>&1; then
-  eval "$(atuin init zsh)"
-fi
-
-if command -V brew > /dev/null 2>&1; then
-  fpath=(
-    $(brew --prefix)/share/zsh/functions(N-/)
-    "${fpath[@]}"
-  )
-fi
-
-fpath=(
-  ${ZDOTDIR}/functions
-  "${fpath[@]}"
-)
-
-autoload -Uz lightmode
-
-if command -v mise > /dev/null 2>&1; then
-  if [ ! -f "$ZDOTDIR/functions/_mise" ]; then
-    mise completion zsh > "$ZDOTDIR/functions/_mise"
-  fi
-elif command -v asdf > /dev/null 2>&1; then
-  fpath=(${ASDF_DIR}/completions $fpath)
+  _zsh_cached_source "atuin" atuin atuin init zsh
 fi
 
 function p_username() {
@@ -180,23 +196,21 @@ $ '
 RPROMPT='[%~]'
 
 if command -V starship > /dev/null 2>&1; then
-  eval "$(starship init zsh)"
+  _zsh_cached_source "starship" starship starship init zsh
 fi
 
 # if command -V brew > /dev/null 2>&1; then
 #   [ -f $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh ] && source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 # fi
 
-autoload -Uz compinit && compinit
-
 if command -v carapace > /dev/null 2>&1; then 
   export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense'
-  source <(carapace _carapace zsh)
-  source <(carapace chmod zsh)
+  _zsh_cached_source "carapace" carapace carapace _carapace zsh
+  _zsh_cached_source "carapace-chmod" carapace carapace chmod zsh
 fi
 
 if command -v envet > /dev/null 2>&1; then
-  eval "$(envet completion zsh)"
+  _zsh_cached_source "envet" envet envet completion zsh
 fi
 
 autoload -Uz fzf-gh-run-failures
@@ -215,7 +229,7 @@ export FZF_DEFAULT_OPTS=" \
 --color=border:#6C7086,label:#CDD6F4"
 
 if command -v herdr > /dev/null 2>&1; then
-  eval "$(herdr completion zsh)"
+  _zsh_cached_source "herdr" herdr herdr completion zsh
   alias hls='herdr session list'
   alias hat=fzf-herdr-attach
 
@@ -226,5 +240,5 @@ if command -v herdr > /dev/null 2>&1; then
 fi
 
 if command -v tkmd > /dev/null 2>&1; then
-  eval "$(tkmd completions zsh)"
+  _zsh_cached_source "tkmd" tkmd tkmd completions zsh
 fi
